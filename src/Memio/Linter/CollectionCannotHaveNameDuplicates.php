@@ -22,7 +22,7 @@ class CollectionCannotHaveNameDuplicates implements Constraint
     public function validate($model): Violation
     {
         $firstElement = current($model);
-        $fqcn = get_class($firstElement);
+        $fqcn = $firstElement::class;
         $modelType = (new FullyQualifiedName($fqcn))->getName();
         $nameCount = [];
         foreach ($model as $element) {
