@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 4.0.0-alpha2: PHP 8.0 requirement
+
+Dropped support for PHP <8.0
+
+## 4.0.0-alpha1: PHP 7.4 requirement
+
+Dropped support for PHP <7.4
+
+Other upgrades:
+
+* upgraded memio/model (from ^3.0 to ^4.0)
+* upgraded memio/validator (from ^3.0 to ^4.0)
+
 ## 3.0.1: Dockerised dev environment
 
 * setup Github Actions
