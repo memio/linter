@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -19,12 +21,12 @@ use PhpSpec\ObjectBehavior;
 
 class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
 {
-    function it_is_a_constraint()
+    function it_is_a_constraint(): void
     {
         $this->shouldImplement(Constraint::class);
     }
 
-    function it_accepts_concrete_method_with_body()
+    function it_accepts_concrete_method_with_body(): void
     {
         $method = (new Method('render'))
             ->setBody('echo "Nobody expects the spanish inquisition";')
@@ -33,7 +35,7 @@ class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
         $this->validate($method)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_abstract_method_without_body()
+    function it_accepts_abstract_method_without_body(): void
     {
         $method = (new Method('render'))
             ->makeAbstract()
@@ -42,7 +44,7 @@ class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
         $this->validate($method)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_rejects_abstract_method_with_body()
+    function it_rejects_abstract_method_with_body(): void
     {
         $method = (new Method('render'))
             ->makeAbstract()

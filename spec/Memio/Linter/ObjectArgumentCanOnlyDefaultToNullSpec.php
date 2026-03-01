@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -19,19 +21,19 @@ use PhpSpec\ObjectBehavior;
 
 class ObjectArgumentCanOnlyDefaultToNullSpec extends ObjectBehavior
 {
-    function it_is_a_constraint()
+    function it_is_a_constraint(): void
     {
         $this->shouldImplement(Constraint::class);
     }
 
-    function it_accepts_object_arguments_without_default_value()
+    function it_accepts_object_arguments_without_default_value(): void
     {
         $argument = new Argument('DateTime', 'startDate');
 
         $this->validate($argument)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_object_arguments_with_null_default_value()
+    function it_accepts_object_arguments_with_null_default_value(): void
     {
         $argument = new Argument('DateTime', 'startDate');
         $argument->defaultValue = 'null';
@@ -39,7 +41,7 @@ class ObjectArgumentCanOnlyDefaultToNullSpec extends ObjectBehavior
         $this->validate($argument)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_rejects_object_arguments_with_non_null_default_value()
+    function it_rejects_object_arguments_with_non_null_default_value(): void
     {
         $argument = new Argument('DateTime', 'startDate');
         $argument->defaultValue = '42';

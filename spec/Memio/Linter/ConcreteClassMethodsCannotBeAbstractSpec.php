@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -20,12 +22,12 @@ use PhpSpec\ObjectBehavior;
 
 class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
 {
-    function it_is_a_constraint()
+    function it_is_a_constraint(): void
     {
         $this->shouldImplement(Constraint::class);
     }
 
-    function it_accepts_abstract_class_with_no_methods()
+    function it_accepts_abstract_class_with_no_methods(): void
     {
         $objekt = (new Objekt('Memio\Model\AbstractClass'))
             ->makeAbstract()
@@ -34,19 +36,19 @@ class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
         $this->validate($objekt)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_abstract_class_with_abstract_methods()
+    function it_accepts_abstract_class_with_abstract_methods(): void
     {
         $objekt = (new Objekt('Memio\Model\AbstractClass'))
             ->makeAbstract()
             ->addMethod((new Method('abstractMethod'))
-                ->makeAbstract()
+                ->makeAbstract(),
             )
         ;
 
         $this->validate($objekt)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_abstract_class_with_concrete_methods()
+    function it_accepts_abstract_class_with_concrete_methods(): void
     {
         $objekt = (new Objekt('Memio\Model\AbstractClass'))
             ->makeAbstract()
@@ -56,14 +58,14 @@ class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
         $this->validate($objekt)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_concrete_class_with_no_methods()
+    function it_accepts_concrete_class_with_no_methods(): void
     {
         $objekt = new Objekt('Memio\Model\ConcreteClass');
 
         $this->validate($objekt)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_concrete_class_with_concrete_methods()
+    function it_accepts_concrete_class_with_concrete_methods(): void
     {
         $objekt = (new Objekt('Memio\Model\ConcreteClass'))
             ->addMethod(new Method('concreteMethod'))
@@ -72,11 +74,11 @@ class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
         $this->validate($objekt)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_rejects_concrete_class_with_abstract_methods()
+    function it_rejects_concrete_class_with_abstract_methods(): void
     {
         $objekt = (new Objekt('Memio\Model\ConcreteClass'))
             ->addMethod((new Method('abstractMethod'))
-                ->makeAbstract()
+                ->makeAbstract(),
             )
         ;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -34,7 +36,7 @@ class CollectionCannotHaveNameDuplicates implements Constraint
         $messages = [];
         foreach ($nameCount as $name => $count) {
             if ($count > 1) {
-                $messages[] = "Collection \"{$modelType}\" cannot have name \"{$name}\" duplicates ({$count} occurences)";
+                $messages[] = "Collection \"{$modelType}\" cannot have name \"{$name}\" duplicates ({$count} occurrences)";
             }
         }
 

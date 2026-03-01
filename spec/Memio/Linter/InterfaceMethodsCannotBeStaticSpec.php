@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -20,12 +22,12 @@ use PhpSpec\ObjectBehavior;
 
 class InterfaceMethodsCannotBeStaticSpec extends ObjectBehavior
 {
-    function it_is_a_constraint()
+    function it_is_a_constraint(): void
     {
         $this->shouldImplement(Constraint::class);
     }
 
-    function it_accepts_interface_with_non_static_methods()
+    function it_accepts_interface_with_non_static_methods(): void
     {
         $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
             ->addMethod(new Method('render'))
@@ -34,11 +36,11 @@ class InterfaceMethodsCannotBeStaticSpec extends ObjectBehavior
         $this->validate($contract)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_rejects_interface_with_static_methods()
+    function it_rejects_interface_with_static_methods(): void
     {
         $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
             ->addMethod((new Method('render'))
-                ->makeStatic()
+                ->makeStatic(),
             )
         ;
 
