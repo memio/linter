@@ -39,7 +39,8 @@ class InterfaceMethodsCannotBeStaticSpec extends ObjectBehavior
     function it_rejects_interface_with_static_methods(): void
     {
         $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
-            ->addMethod((new Method('render'))
+            ->addMethod(
+                (new Method('render'))
                 ->makeStatic(),
             )
         ;

@@ -28,9 +28,7 @@ class CollectionCannotHaveNameDuplicates implements Constraint
         $modelType = (new FullyQualifiedName($fqcn))->getName();
         $nameCount = [];
         foreach ($model as $element) {
-            if (!isset($nameCount[$element->name])) {
-                $nameCount[$element->name] = 0;
-            }
+            $nameCount[$element->name] ??= 0;
             ++$nameCount[$element->name];
         }
         $messages = [];
