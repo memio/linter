@@ -1,8 +1,10 @@
 # CHANGELOG
 
-## 4.0.0-alpha2: PHP 8.0 requirement
+## 4.0.0-alpha2: PHP 8.0 requirement, constructor promotion constraint
 
 Dropped support for PHP <8.0
+
+* added OnlyConstructorCanHavePromotedArguments constraint
 
 ## 4.0.0-alpha1: PHP 7.4 requirement
 
