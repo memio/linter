@@ -57,4 +57,13 @@ class OnlyConstructorCanHavePromotedArgumentsSpec extends ObjectBehavior
 
         $this->validate($method)->shouldHaveType(SomeViolation::class);
     }
+
+    function it_rejects_readonly_arguments_in_other_methods(): void
+    {
+        $method = (new Method('render'))
+            ->addArgument((new Argument('string', 'template'))->makeReadonly())
+        ;
+
+        $this->validate($method)->shouldHaveType(SomeViolation::class);
+    }
 }

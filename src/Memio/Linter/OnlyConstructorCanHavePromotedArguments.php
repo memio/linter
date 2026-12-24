@@ -26,7 +26,7 @@ class OnlyConstructorCanHavePromotedArguments implements Constraint
             return new NoneViolation();
         }
         foreach ($model->arguments as $argument) {
-            if ('' !== $argument->visibility) {
+            if ($argument->isPromoted()) {
                 return new SomeViolation(
                     "Method {$model->name} has promoted argument \${$argument->name},"
                     .' but only __construct can have promoted arguments',

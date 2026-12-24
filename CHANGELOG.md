@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 4.0.0-alpha3: PHP 8.1 requirement, readonly and enum constraints
+
+Dropped support for PHP <8.1
+
+* added ReadonlyPropertyMustHaveType constraint
+* added ReadonlyPropertyCannotBeStatic constraint
+* added ReadonlyArgumentMustHaveType constraint
+* added ConstantCannotBeBothFinalAndPrivate constraint
+* added InterfaceConstantsCanOnlyBePublic constraint
+* added EnumBackingTypeCanOnlyBeIntOrString constraint
+* added EnumCaseValuesMustMatchBackingType constraint
+* added EnumCannotHaveReservedMethods constraint
+* added EnumMethodsCannotBeAbstract constraint
+* added IntersectionTypeCanOnlyHaveObjects constraint
+* added ReturnOnlyTypesCanOnlyBeUsedByMethods constraint
+* changed ObjectArgumentCanOnlyDefaultToNull to also accept new objects, enum cases and constants
+* changed OnlyConstructorCanHavePromotedArguments to also reject readonly arguments
+* upgraded dev tooling to PHP 8.1 rules, and allowed phpspec 8
+
 ## 4.0.0-alpha2: PHP 8.0 requirement, constructor promotion constraint
 
 Dropped support for PHP <8.0
