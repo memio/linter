@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -22,19 +24,17 @@ class CollectionCannotHaveNameDuplicates implements Constraint
     public function validate($model): Violation
     {
         $firstElement = current($model);
-        $fqcn = get_class($firstElement);
+        $fqcn = $firstElement::class;
         $modelType = (new FullyQualifiedName($fqcn))->getName();
         $nameCount = [];
         foreach ($model as $element) {
-            if (!isset($nameCount[$element->name])) {
-                $nameCount[$element->name] = 0;
-            }
+            $nameCount[$element->name] ??= 0;
             ++$nameCount[$element->name];
         }
         $messages = [];
         foreach ($nameCount as $name => $count) {
             if ($count > 1) {
-                $messages[] = "Collection \"{$modelType}\" cannot have name \"{$name}\" duplicates ({$count} occurences)";
+                $messages[] = "Collection \"{$modelType}\" cannot have name \"{$name}\" duplicates ({$count} occurrences)";
             }
         }
 

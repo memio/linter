@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -20,23 +22,24 @@ use PhpSpec\ObjectBehavior;
 
 class InterfaceMethodsCanOnlyBePublicSpec extends ObjectBehavior
 {
-    function it_is_a_constraint()
+    function it_is_a_constraint(): void
     {
         $this->shouldImplement(Constraint::class);
     }
 
-    function it_accepts_interface_with_no_visibility_methods()
+    function it_accepts_interface_with_no_visibility_methods(): void
     {
         $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
-            ->addMethod((new Method('render'))
-                ->removeVisibility()
+            ->addMethod(
+                (new Method('render'))
+                ->removeVisibility(),
             )
         ;
 
         $this->validate($contract)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_interface_with_no_public_methods()
+    function it_accepts_interface_with_no_public_methods(): void
     {
         $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
             ->addMethod(new Method('render'))
@@ -45,22 +48,24 @@ class InterfaceMethodsCanOnlyBePublicSpec extends ObjectBehavior
         $this->validate($contract)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_rejects_interface_with_private_methods()
+    function it_rejects_interface_with_private_methods(): void
     {
         $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
-            ->addMethod((new Method('render'))
-                ->makePrivate()
+            ->addMethod(
+                (new Method('render'))
+                ->makePrivate(),
             )
         ;
 
         $this->validate($contract)->shouldHaveType(SomeViolation::class);
     }
 
-    function it_rejects_interface_with_protected_methods()
+    function it_rejects_interface_with_protected_methods(): void
     {
         $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
-            ->addMethod((new Method('render'))
-                ->makeProtected()
+            ->addMethod(
+                (new Method('render'))
+                ->makeProtected(),
             )
         ;
 

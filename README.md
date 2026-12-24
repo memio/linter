@@ -19,66 +19,102 @@ $ composer require memio/linter:^3.0
 Usually we'd have to install [Memio](http://github.com/memio/memio) and use its
 `Build::linter()` method to get a linter validator.
 
-The atlernative would be to build manually the validator as follow:
+The alternative would be to build manually the validator as follow:
 
 ```php
 <?php
 
 require __DIR__.'/vendor/autoload.php';
 
-use Memio\Validator\Constraint\ArgumentCannotBeScalar;
-use Memio\Validator\Constraint\CollectionCannotHaveNameDuplicates;
-use Memio\Validator\Constraint\ConcreteObjectMethodsCannotBeAbstract;
-use Memio\Validator\Constraint\ContractMethodsCanOnlyBePublic;
-use Memio\Validator\Constraint\ContractMethodsCannotBeFinal;
-use Memio\Validator\Constraint\ContractMethodsCannotBeStatic;
-use Memio\Validator\Constraint\ContractMethodsCannotHaveBody;
-use Memio\Validator\Constraint\MethodCannotBeAbstractAndHaveBody;
-use Memio\Validator\Constraint\MethodCannotBeBothAbstractAndFinal;
-use Memio\Validator\Constraint\MethodCannotBeBothAbstractAndPrivate;
-use Memio\Validator\Constraint\MethodCannotBeBothAbstractAndStatic;
-use Memio\Validator\Constraint\ObjectArgumentCanOnlyDefaultToNull;
+use Memio\Linter\AbstractMethodCannotHaveBody;
+use Memio\Linter\CollectionCannotHaveNameDuplicates;
+use Memio\Linter\ConcreteClassMethodsCannotBeAbstract;
+use Memio\Linter\ConstantCannotBeBothFinalAndPrivate;
+use Memio\Linter\EnumBackingTypeCanOnlyBeIntOrString;
+use Memio\Linter\EnumCannotHaveReservedMethods;
+use Memio\Linter\EnumCaseValuesMustMatchBackingType;
+use Memio\Linter\EnumMethodsCannotBeAbstract;
+use Memio\Linter\InterfaceConstantsCanOnlyBePublic;
+use Memio\Linter\InterfaceMethodsCanOnlyBePublic;
+use Memio\Linter\InterfaceMethodsCannotBeFinal;
+use Memio\Linter\InterfaceMethodsCannotBeStatic;
+use Memio\Linter\InterfaceMethodsCannotHaveBody;
+use Memio\Linter\IntersectionTypeCanOnlyHaveObjects;
+use Memio\Linter\MethodCannotBeBothAbstractAndFinal;
+use Memio\Linter\MethodCannotBeBothAbstractAndPrivate;
+use Memio\Linter\MethodCannotBeBothAbstractAndStatic;
+use Memio\Linter\ObjectArgumentCanOnlyDefaultToNull;
+use Memio\Linter\OnlyConstructorCanHavePromotedArguments;
+use Memio\Linter\ReadonlyArgumentMustHaveType;
+use Memio\Linter\ReadonlyPropertyCannotBeStatic;
+use Memio\Linter\ReadonlyPropertyMustHaveType;
+use Memio\Linter\ReturnOnlyTypesCanOnlyBeUsedByMethods;
 use Memio\Validator\ModelValidator\ArgumentValidator;
 use Memio\Validator\ModelValidator\CollectionValidator;
+use Memio\Validator\ModelValidator\ConstantValidator;
 use Memio\Validator\ModelValidator\MethodValidator;
 use Memio\Validator\ModelValidator\ContractValidator;
+use Memio\Validator\ModelValidator\EnumValidator;
 use Memio\Validator\ModelValidator\ObjectValidator;
+use Memio\Validator\ModelValidator\PropertyValidator;
 use Memio\Validator\ModelValidator\FileValidator;
 use Memio\Validator\Validator;
 
 $argumentValidator = new ArgumentValidator();
-$argumentValidator->add(new ArgumentCannotBeScalar());
+$argumentValidator->add(new IntersectionTypeCanOnlyHaveObjects());
+$argumentValidator->add(new ObjectArgumentCanOnlyDefaultToNull());
+$argumentValidator->add(new ReadonlyArgumentMustHaveType());
+$argumentValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
 
 $collectionValidator = new CollectionValidator();
 $collectionValidator->add(new CollectionCannotHaveNameDuplicates());
 
+$constantValidator = new ConstantValidator();
+$constantValidator->add(new ConstantCannotBeBothFinalAndPrivate());
+
+$propertyValidator = new PropertyValidator();
+$propertyValidator->add(new IntersectionTypeCanOnlyHaveObjects());
+$propertyValidator->add(new ReadonlyPropertyCannotBeStatic());
+$propertyValidator->add(new ReadonlyPropertyMustHaveType());
+$propertyValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
+
 $methodValidator = new MethodValidator($argumentValidator, $collectionValidator);
-$methodValidator->add(new MethodCannotBeAbstractAndHaveBody());
+$methodValidator->add(new AbstractMethodCannotHaveBody());
 $methodValidator->add(new MethodCannotBeBothAbstractAndFinal());
 $methodValidator->add(new MethodCannotBeBothAbstractAndPrivate());
 $methodValidator->add(new MethodCannotBeBothAbstractAndStatic());
+$methodValidator->add(new OnlyConstructorCanHavePromotedArguments());
 
-$contractValidator = new ContractValidator($collectionValidator, $methodValidator);
-$contractValidator->add(new ContractMethodsCanOnlyBePublic());
-$contractValidator->add(new ContractMethodsCannotBeFinal());
-$contractValidator->add(new ContractMethodsCannotBeStatic());
-$contractValidator->add(new ContractMethodsCannotHaveBody());
+$contractValidator = new ContractValidator($collectionValidator, $methodValidator, $constantValidator);
+$contractValidator->add(new InterfaceConstantsCanOnlyBePublic());
+$contractValidator->add(new InterfaceMethodsCanOnlyBePublic());
+$contractValidator->add(new InterfaceMethodsCannotBeFinal());
+$contractValidator->add(new InterfaceMethodsCannotBeStatic());
+$contractValidator->add(new InterfaceMethodsCannotHaveBody());
 
-$objectValidator = new ObjectValidator($collectionValidator, $methodValidator);
-$objectValidator->add(new ConcreteObjectMethodsCannotBeAbstract());
-$objectValidator->add(new ObjectArgumentCanOnlyDefaultToNull());
+$objectValidator = new ObjectValidator($collectionValidator, $methodValidator, $constantValidator, $propertyValidator);
+$objectValidator->add(new ConcreteClassMethodsCannotBeAbstract());
 
-$fileValidator = new FileValidator($contractValidator, $objectValidator);
+$enumValidator = new EnumValidator($collectionValidator, $methodValidator, $constantValidator);
+$enumValidator->add(new EnumBackingTypeCanOnlyBeIntOrString());
+$enumValidator->add(new EnumCannotHaveReservedMethods());
+$enumValidator->add(new EnumCaseValuesMustMatchBackingType());
+$enumValidator->add(new EnumMethodsCannotBeAbstract());
+
+$fileValidator = new FileValidator($contractValidator, $objectValidator, $enumValidator);
 
 $linter = new Validator();
 $linter->add($argumentValidator);
 $linter->add($collectionValidator);
+$linter->add($constantValidator);
+$linter->add($propertyValidator);
 $linter->add($methodValidator);
 $linter->add($contractValidator);
 $linter->add($objectValidator);
+$linter->add($enumValidator);
 $linter->add($fileValidator);
 
-$linter->validator($anyModels);
+$linter->validate($anyModel);
 ```
 
 Have a look at [the main respository](http://github.com/memio/memio) to discover the full power of Medio.

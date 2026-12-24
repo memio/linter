@@ -1,5 +1,53 @@
 # CHANGELOG
 
+## 4.0.0-alpha4: PHP 8.2 requirement, readonly class and type constraints
+
+Dropped support for PHP <8.2
+
+* added ReadonlyObjectCanOnlyExtendReadonlyObject constraint
+* added ReadonlyObjectPropertiesCannotBeStatic constraint
+* added ReadonlyObjectPropertiesMustHaveType constraint
+* added OnlyArgumentsCanBeCallable constraint
+* added TypeCannotBeRedundant constraint
+* changed IntersectionTypeCanOnlyHaveObjects to also check constants, and intersections in unions
+* changed ReturnOnlyTypesCanOnlyBeUsedByMethods to also check constants, and unions
+* upgraded dev tooling to PHP 8.2 rules, phpspec 8
+
+## 4.0.0-alpha3: PHP 8.1 requirement, readonly and enum constraints
+
+Dropped support for PHP <8.1
+
+* added ReadonlyPropertyMustHaveType constraint
+* added ReadonlyPropertyCannotBeStatic constraint
+* added ReadonlyArgumentMustHaveType constraint
+* added ConstantCannotBeBothFinalAndPrivate constraint
+* added InterfaceConstantsCanOnlyBePublic constraint
+* added EnumBackingTypeCanOnlyBeIntOrString constraint
+* added EnumCaseValuesMustMatchBackingType constraint
+* added EnumCannotHaveReservedMethods constraint
+* added EnumMethodsCannotBeAbstract constraint
+* added IntersectionTypeCanOnlyHaveObjects constraint
+* added ReturnOnlyTypesCanOnlyBeUsedByMethods constraint
+* changed ObjectArgumentCanOnlyDefaultToNull to also accept new objects, enum cases and constants
+* changed OnlyConstructorCanHavePromotedArguments to also reject readonly arguments
+* upgraded dev tooling to PHP 8.1 rules, and allowed phpspec 8
+
+## 4.0.0-alpha2: PHP 8.0 requirement, constructor promotion constraint
+
+Dropped support for PHP <8.0
+
+* added OnlyConstructorCanHavePromotedArguments constraint
+* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
+
+## 4.0.0-alpha1: PHP 7.4 requirement
+
+Dropped support for PHP <7.4
+
+Other upgrades:
+
+* upgraded memio/model (from ^3.0 to ^4.0)
+* upgraded memio/validator (from ^3.0 to ^4.0)
+
 ## 3.0.1: Dockerised dev environment
 
 * setup Github Actions
