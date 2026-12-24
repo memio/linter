@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 4.0.0-alpha4: PHP 8.2 requirement, readonly class and type constraints
+
+Dropped support for PHP <8.2
+
+* added ReadonlyObjectCanOnlyExtendReadonlyObject constraint
+* added ReadonlyObjectPropertiesCannotBeStatic constraint
+* added ReadonlyObjectPropertiesMustHaveType constraint
+* added OnlyArgumentsCanBeCallable constraint
+* added TypeCannotBeRedundant constraint
+* changed IntersectionTypeCanOnlyHaveObjects to also check constants, and intersections in unions
+* changed ReturnOnlyTypesCanOnlyBeUsedByMethods to also check constants, and unions
+* upgraded dev tooling to PHP 8.2 rules, phpspec 8
+
 ## 4.0.0-alpha3: PHP 8.1 requirement, readonly and enum constraints
 
 Dropped support for PHP <8.1

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace spec\Memio\Linter;
 
 use Memio\Model\Argument;
+use Memio\Model\Constant;
 use Memio\Model\Property;
 use Memio\Validator\Constraint;
 use Memio\Validator\Violation\NoneViolation;
@@ -60,5 +61,17 @@ class IntersectionTypeCanOnlyHaveObjectsSpec extends ObjectBehavior
         $model = (new Property('items'))->setType('?Countable&Iterator');
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
+    }
+
+    function it_accepts_intersections_of_objects_in_a_union(): void
+    {
+        $this->validate((new Property('items'))->setType('(Countable&Iterator)|null'))->shouldHaveType(NoneViolation::class);
+        $this->validate((new Constant('ITEMS', 'null'))->setType('(Countable&Iterator)|null'))->shouldHaveType(NoneViolation::class);
+    }
+
+    function it_rejects_intersections_with_non_objects_in_a_union(): void
+    {
+        $this->validate((new Property('items'))->setType('(Countable&int)|null'))->shouldHaveType(SomeViolation::class);
+        $this->validate((new Constant('ITEMS', 'null'))->setType('Countable&int'))->shouldHaveType(SomeViolation::class);
     }
 }
