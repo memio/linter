@@ -11,7 +11,7 @@ A set of [Memio constraints](http://github.com/memio/validator) that check
 Install it using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer require memio/linter:^3.0
+$ composer require memio/linter:^4.2
 ```
 
 ## Example
