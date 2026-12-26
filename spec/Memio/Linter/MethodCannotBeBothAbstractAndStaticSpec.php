@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -17,21 +19,21 @@ use Memio\Validator\Violation\NoneViolation;
 use Memio\Validator\Violation\SomeViolation;
 use PhpSpec\ObjectBehavior;
 
-class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
+class MethodCannotBeBothAbstractAndStaticSpec extends ObjectBehavior
 {
-    function it_is_a_constraint()
+    function it_is_a_constraint(): void
     {
         $this->shouldImplement(Constraint::class);
     }
 
-    function it_accepts_non_static_concrete_method()
+    function it_accepts_non_static_concrete_method(): void
     {
         $method = new Method('render');
 
         $this->validate($method)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_static_concrete_method()
+    function it_accepts_static_concrete_method(): void
     {
         $method = (new Method('render'))
             ->makeStatic()
@@ -40,7 +42,7 @@ class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
         $this->validate($method)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_non_static_abstract_method_()
+    function it_accepts_non_static_abstract_method_(): void
     {
         $method = (new Method('render'))
             ->makeAbstract()
@@ -49,7 +51,7 @@ class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
         $this->validate($method)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_rejects_static_abstract_method()
+    function it_rejects_static_abstract_method(): void
     {
         $method = (new Method('render'))
             ->makeAbstract()

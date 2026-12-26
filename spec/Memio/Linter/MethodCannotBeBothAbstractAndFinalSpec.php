@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -19,19 +21,19 @@ use PhpSpec\ObjectBehavior;
 
 class MethodCannotBeBothAbstractAndFinalSpec extends ObjectBehavior
 {
-    function it_is_a_constraint()
+    function it_is_a_constraint(): void
     {
         $this->shouldImplement(Constraint::class);
     }
 
-    function it_accepts_non_final_concrete_method()
+    function it_accepts_non_final_concrete_method(): void
     {
         $method = new Method('render');
 
         $this->validate($method)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_final_concrete_method()
+    function it_accepts_final_concrete_method(): void
     {
         $method = (new Method('render'))
             ->makeFinal()
@@ -40,7 +42,7 @@ class MethodCannotBeBothAbstractAndFinalSpec extends ObjectBehavior
         $this->validate($method)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_accepts_non_final_abstract_method_()
+    function it_accepts_non_final_abstract_method_(): void
     {
         $method = (new Method('render'))
             ->makeAbstract()
@@ -49,7 +51,7 @@ class MethodCannotBeBothAbstractAndFinalSpec extends ObjectBehavior
         $this->validate($method)->shouldHaveType(NoneViolation::class);
     }
 
-    function it_rejects_final_abstract_method()
+    function it_rejects_final_abstract_method(): void
     {
         $method = (new Method('render'))
             ->makeAbstract()

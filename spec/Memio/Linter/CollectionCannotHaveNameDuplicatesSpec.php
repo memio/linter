@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/linter package.
  *
@@ -19,28 +21,28 @@ use PhpSpec\ObjectBehavior;
 
 class CollectionCannotHaveNameDuplicatesSpec extends ObjectBehavior
 {
-    function it_is_a_constraint()
+    function it_is_a_constraint(): void
     {
         $this->shouldImplement(Constraint::class);
     }
 
-    function it_accepts_unique_names()
+    function it_accepts_unique_names(): void
     {
         $argument1 = new Argument('string', 'filename');
         $argument2 = new Argument('string', 'content');
 
         $this->validate([$argument1, $argument2])->shouldHaveType(
-            NoneViolation::class
+            NoneViolation::class,
         );
     }
 
-    function it_rejects_name_duplicates()
+    function it_rejects_name_duplicates(): void
     {
         $argument1 = new Argument('string', 'filename');
         $argument2 = new Argument('string', 'filename');
 
         $this->validate([$argument1, $argument2])->shouldHaveType(
-            SomeViolation::class
+            SomeViolation::class,
         );
     }
 }

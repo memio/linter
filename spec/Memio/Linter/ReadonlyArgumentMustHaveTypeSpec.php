@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of the memio/linter package.
+ *
+ * (c) Loïc Faugeron <faugeron.loic@gmail.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace spec\Memio\Linter;
+
+use Memio\Model\Argument;
+use Memio\Validator\Constraint;
+use Memio\Validator\Violation\NoneViolation;
+use Memio\Validator\Violation\SomeViolation;
+use PhpSpec\ObjectBehavior;
+
+class ReadonlyArgumentMustHaveTypeSpec extends ObjectBehavior
+{
+    function it_is_a_constraint(): void
+    {
+        $this->shouldImplement(Constraint::class);
+    }
+
+    function it_accepts_typed_readonly_arguments(): void
+    {
+        $model = (new Argument('int', 'id'))->makeReadonly();
+
+        $this->validate($model)->shouldHaveType(NoneViolation::class);
+    }
+
+    function it_accepts_untyped_arguments(): void
+    {
+        $model = new Argument('resource', 'stream');
+
+        $this->validate($model)->shouldHaveType(NoneViolation::class);
+    }
+
+    function it_rejects_untyped_readonly_arguments(): void
+    {
+        $model = (new Argument('resource', 'stream'))->makeReadonly();
+
+        $this->validate($model)->shouldHaveType(SomeViolation::class);
+    }
+}
