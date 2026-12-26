@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 4.0.0-alpha3: PHP 8.1 requirement, readonly and enum constraints
+## 4.1.0: PHP 8.1 requirement, readonly and enum constraints
 
 Dropped support for PHP <8.1
 
@@ -19,21 +19,14 @@ Dropped support for PHP <8.1
 * changed OnlyConstructorCanHavePromotedArguments to also reject readonly arguments
 * upgraded dev tooling to PHP 8.1 rules, and allowed phpspec 8
 
-## 4.0.0-alpha2: PHP 8.0 requirement, constructor promotion constraint
+## 4.0.0: PHP 8.0 requirement, constructor promotion constraint
 
 Dropped support for PHP <8.0
 
-* added OnlyConstructorCanHavePromotedArguments constraint
-* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
-
-## 4.0.0-alpha1: PHP 7.4 requirement
-
-Dropped support for PHP <7.4
-
-Other upgrades:
-
 * upgraded memio/model (from ^3.0 to ^4.0)
 * upgraded memio/validator (from ^3.0 to ^4.0)
+* added OnlyConstructorCanHavePromotedArguments constraint
+* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
 
 ## 3.0.1: Dockerised dev environment
 
