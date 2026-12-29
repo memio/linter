@@ -34,6 +34,7 @@ use Memio\Linter\EnumBackingTypeCanOnlyBeIntOrString;
 use Memio\Linter\EnumCannotHaveReservedMethods;
 use Memio\Linter\EnumCaseValuesMustMatchBackingType;
 use Memio\Linter\EnumMethodsCannotBeAbstract;
+use Memio\Linter\EnumMixinsCannotHaveProperties;
 use Memio\Linter\InterfaceConstantsCanOnlyBePublic;
 use Memio\Linter\InterfaceMethodsCanOnlyBePublic;
 use Memio\Linter\InterfaceMethodsCannotBeFinal;
@@ -43,40 +44,57 @@ use Memio\Linter\IntersectionTypeCanOnlyHaveObjects;
 use Memio\Linter\MethodCannotBeBothAbstractAndFinal;
 use Memio\Linter\MethodCannotBeBothAbstractAndPrivate;
 use Memio\Linter\MethodCannotBeBothAbstractAndStatic;
+use Memio\Linter\MixinCannotBeUsedTwice;
+use Memio\Linter\MixinCannotUseItself;
 use Memio\Linter\ObjectArgumentCanOnlyDefaultToNull;
+use Memio\Linter\OnlyArgumentsCanBeCallable;
 use Memio\Linter\OnlyConstructorCanHavePromotedArguments;
 use Memio\Linter\ReadonlyArgumentMustHaveType;
+use Memio\Linter\ReadonlyObjectCanOnlyExtendReadonlyObject;
+use Memio\Linter\ReadonlyObjectMixinPropertiesMustBeReadonly;
+use Memio\Linter\ReadonlyObjectPropertiesCannotBeStatic;
+use Memio\Linter\ReadonlyObjectPropertiesMustHaveType;
 use Memio\Linter\ReadonlyPropertyCannotBeStatic;
 use Memio\Linter\ReadonlyPropertyMustHaveType;
 use Memio\Linter\ReturnOnlyTypesCanOnlyBeUsedByMethods;
+use Memio\Linter\TypeCannotBeRedundant;
 use Memio\Validator\ModelValidator\ArgumentValidator;
 use Memio\Validator\ModelValidator\CollectionValidator;
 use Memio\Validator\ModelValidator\ConstantValidator;
-use Memio\Validator\ModelValidator\MethodValidator;
 use Memio\Validator\ModelValidator\ContractValidator;
 use Memio\Validator\ModelValidator\EnumValidator;
+use Memio\Validator\ModelValidator\FileValidator;
+use Memio\Validator\ModelValidator\MethodValidator;
+use Memio\Validator\ModelValidator\MixinValidator;
 use Memio\Validator\ModelValidator\ObjectValidator;
 use Memio\Validator\ModelValidator\PropertyValidator;
-use Memio\Validator\ModelValidator\FileValidator;
 use Memio\Validator\Validator;
 
 $argumentValidator = new ArgumentValidator();
 $argumentValidator->add(new IntersectionTypeCanOnlyHaveObjects());
 $argumentValidator->add(new ObjectArgumentCanOnlyDefaultToNull());
+$argumentValidator->add(new OnlyArgumentsCanBeCallable());
 $argumentValidator->add(new ReadonlyArgumentMustHaveType());
 $argumentValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
+$argumentValidator->add(new TypeCannotBeRedundant());
 
 $collectionValidator = new CollectionValidator();
 $collectionValidator->add(new CollectionCannotHaveNameDuplicates());
 
 $constantValidator = new ConstantValidator();
 $constantValidator->add(new ConstantCannotBeBothFinalAndPrivate());
+$constantValidator->add(new IntersectionTypeCanOnlyHaveObjects());
+$constantValidator->add(new OnlyArgumentsCanBeCallable());
+$constantValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
+$constantValidator->add(new TypeCannotBeRedundant());
 
 $propertyValidator = new PropertyValidator();
 $propertyValidator->add(new IntersectionTypeCanOnlyHaveObjects());
+$propertyValidator->add(new OnlyArgumentsCanBeCallable());
 $propertyValidator->add(new ReadonlyPropertyCannotBeStatic());
 $propertyValidator->add(new ReadonlyPropertyMustHaveType());
 $propertyValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
+$propertyValidator->add(new TypeCannotBeRedundant());
 
 $methodValidator = new MethodValidator($argumentValidator, $collectionValidator);
 $methodValidator->add(new AbstractMethodCannotHaveBody());
@@ -84,6 +102,12 @@ $methodValidator->add(new MethodCannotBeBothAbstractAndFinal());
 $methodValidator->add(new MethodCannotBeBothAbstractAndPrivate());
 $methodValidator->add(new MethodCannotBeBothAbstractAndStatic());
 $methodValidator->add(new OnlyConstructorCanHavePromotedArguments());
+
+// Unlike the ones in classes, abstract methods in traits can be private or static
+$mixinMethodValidator = new MethodValidator($argumentValidator, $collectionValidator);
+$mixinMethodValidator->add(new AbstractMethodCannotHaveBody());
+$mixinMethodValidator->add(new MethodCannotBeBothAbstractAndFinal());
+$mixinMethodValidator->add(new OnlyConstructorCanHavePromotedArguments());
 
 $contractValidator = new ContractValidator($collectionValidator, $methodValidator, $constantValidator);
 $contractValidator->add(new InterfaceConstantsCanOnlyBePublic());
@@ -94,14 +118,25 @@ $contractValidator->add(new InterfaceMethodsCannotHaveBody());
 
 $objectValidator = new ObjectValidator($collectionValidator, $methodValidator, $constantValidator, $propertyValidator);
 $objectValidator->add(new ConcreteClassMethodsCannotBeAbstract());
+$objectValidator->add(new ReadonlyObjectCanOnlyExtendReadonlyObject());
+$objectValidator->add(new MixinCannotBeUsedTwice());
+$objectValidator->add(new ReadonlyObjectMixinPropertiesMustBeReadonly());
+$objectValidator->add(new ReadonlyObjectPropertiesCannotBeStatic());
+$objectValidator->add(new ReadonlyObjectPropertiesMustHaveType());
 
 $enumValidator = new EnumValidator($collectionValidator, $methodValidator, $constantValidator);
 $enumValidator->add(new EnumBackingTypeCanOnlyBeIntOrString());
 $enumValidator->add(new EnumCannotHaveReservedMethods());
 $enumValidator->add(new EnumCaseValuesMustMatchBackingType());
 $enumValidator->add(new EnumMethodsCannotBeAbstract());
+$enumValidator->add(new EnumMixinsCannotHaveProperties());
+$enumValidator->add(new MixinCannotBeUsedTwice());
 
-$fileValidator = new FileValidator($contractValidator, $objectValidator, $enumValidator);
+$mixinValidator = new MixinValidator($collectionValidator, $mixinMethodValidator, $constantValidator, $propertyValidator);
+$mixinValidator->add(new MixinCannotBeUsedTwice());
+$mixinValidator->add(new MixinCannotUseItself());
+
+$fileValidator = new FileValidator($contractValidator, $objectValidator, $enumValidator, $mixinValidator);
 
 $linter = new Validator();
 $linter->add($argumentValidator);
@@ -112,6 +147,7 @@ $linter->add($methodValidator);
 $linter->add($contractValidator);
 $linter->add($objectValidator);
 $linter->add($enumValidator);
+$linter->add($mixinValidator);
 $linter->add($fileValidator);
 
 $linter->validate($anyModel);
