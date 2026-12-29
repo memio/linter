@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 4.3.0: PHP 8.3 requirement, trait constraints
+
+Dropped support for PHP <8.3
+
+* added EnumMixinsCannotHaveProperties constraint
+* added MixinCannotBeUsedTwice constraint
+* added MixinCannotUseItself constraint
+* added ReadonlyObjectMixinPropertiesMustBeReadonly constraint
+* added ReadonlyObjectPropertiesCannotHaveDefaultValue constraint
+* added ReadonlyPropertyCannotHaveDefaultValue constraint
+* upgraded dev tooling to PHP 8.3 rules
+
 ## 4.2.0: PHP 8.2 requirement, readonly class and type constraints
 
 Dropped support for PHP <8.2
