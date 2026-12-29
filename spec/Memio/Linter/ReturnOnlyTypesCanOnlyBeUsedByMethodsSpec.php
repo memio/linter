@@ -58,25 +58,25 @@ class ReturnOnlyTypesCanOnlyBeUsedByMethodsSpec extends ObjectBehavior
 
     function it_rejects_static_properties_types(): void
     {
-        $model = (new Property('id'))->setType('static');
+        $model = new Property('id')->setType('static');
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_accepts_static_constants(): void
     {
-        $this->validate((new Constant('ITEMS', 'null'))->setType('static'))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Constant('ITEMS', 'null')->setType('static'))->shouldHaveType(NoneViolation::class);
         $this->validate(new Constant('ITEMS', 'null'))->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_return_only_types_for_constants(): void
     {
-        $this->validate((new Constant('ITEMS', 'null'))->setType('void'))->shouldHaveType(SomeViolation::class);
-        $this->validate((new Constant('ITEMS', 'null'))->setType('never'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Constant('ITEMS', 'null')->setType('void'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Constant('ITEMS', 'null')->setType('never'))->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_return_only_types_in_a_union(): void
     {
-        $this->validate((new Property('items'))->setType('static|int'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Property('items')->setType('static|int'))->shouldHaveType(SomeViolation::class);
     }
 }

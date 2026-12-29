@@ -29,7 +29,7 @@ class InterfaceMethodsCannotBeFinalSpec extends ObjectBehavior
 
     function it_accepts_interfaces_with_non_final_methods(): void
     {
-        $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
+        $contract = new Contract('Memio\PrettyPrinter\TemplateEngine')
             ->addMethod(new Method('render'))
         ;
 
@@ -38,9 +38,9 @@ class InterfaceMethodsCannotBeFinalSpec extends ObjectBehavior
 
     function it_rejects_interfaces_with_final_methods(): void
     {
-        $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
+        $contract = new Contract('Memio\PrettyPrinter\TemplateEngine')
             ->addMethod(
-                (new Method('render'))
+                new Method('render')
                 ->makeFinal(),
             )
         ;

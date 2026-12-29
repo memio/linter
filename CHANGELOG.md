@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 4.4.0: PHP 8.4 requirement, constraints for property hooks, set visibility and final properties
+
+Dropped support for PHP <8.4
+
+* added GetOnlyVirtualPropertyCannotHaveSetVisibility constraint
+* added HookedPropertyCannotBeReadonly constraint
+* added HookedPropertyCannotBeStatic constraint
+* added InterfacePropertiesCanOnlyBePublic constraint
+* added InterfacePropertiesCannotBeFinal constraint
+* added InterfacePropertiesMustHaveHooks constraint
+* added InterfacePropertyHooksCannotHaveBody constraint
+* added PropertyCanOnlyHaveOneGetAndOneSetHook constraint
+* added PropertyCannotBeBothFinalAndPrivate constraint
+* added PropertyWithSetVisibilityMustHaveType constraint
+* added ReadonlyObjectPropertiesCannotHaveHooks constraint
+* added SetVisibilityCannotBeWiderThanVisibility constraint
+* added StaticPropertyCannotHaveSetVisibility constraint
+* added VirtualPropertyCannotHaveDefaultValue constraint
+* upgraded dev tooling to PHP 8.4 rules
+
 ## 4.3.0: PHP 8.3 requirement, trait constraints
 
 Dropped support for PHP <8.3

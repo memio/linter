@@ -35,35 +35,35 @@ class EnumBackingTypeCanOnlyBeIntOrStringSpec extends ObjectBehavior
 
     function it_accepts_int_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->setBackingType('int');
+        $model = new Enum('Vendor\Project\Status')->setBackingType('int');
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_string_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->setBackingType('string');
+        $model = new Enum('Vendor\Project\Status')->setBackingType('string');
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_float_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->setBackingType('float');
+        $model = new Enum('Vendor\Project\Status')->setBackingType('float');
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_union_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->setBackingType('int|string');
+        $model = new Enum('Vendor\Project\Status')->setBackingType('int|string');
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_nullable_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->setBackingType('?int');
+        $model = new Enum('Vendor\Project\Status')->setBackingType('?int');
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

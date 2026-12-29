@@ -25,7 +25,7 @@ class CollectionCannotHaveNameDuplicates implements Constraint
     {
         $firstElement = current($model);
         $fqcn = $firstElement::class;
-        $modelType = (new FullyQualifiedName($fqcn))->getName();
+        $modelType = new FullyQualifiedName($fqcn)->getName();
         $nameCount = [];
         foreach ($model as $element) {
             $nameCount[$element->name] ??= 0;

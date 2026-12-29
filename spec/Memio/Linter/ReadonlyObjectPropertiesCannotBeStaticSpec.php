@@ -29,16 +29,16 @@ class ReadonlyObjectPropertiesCannotBeStaticSpec extends ObjectBehavior
 
     function it_accepts_non_static_properties(): void
     {
-        $this->validate((new Objekt('Vendor\Project\MyClass'))->makeReadonly()->addProperty((new Property('id'))->setType('int')))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Objekt('Vendor\Project\MyClass')->makeReadonly()->addProperty(new Property('id')->setType('int')))->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_static_properties_when_the_class_is_not_readonly(): void
     {
-        $this->validate((new Objekt('Vendor\Project\MyClass'))->addProperty((new Property('id'))->makeStatic()))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Objekt('Vendor\Project\MyClass')->addProperty(new Property('id')->makeStatic()))->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_static_properties(): void
     {
-        $this->validate((new Objekt('Vendor\Project\MyClass'))->makeReadonly()->addProperty((new Property('id'))->setType('int')->makeStatic()))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Objekt('Vendor\Project\MyClass')->makeReadonly()->addProperty(new Property('id')->setType('int')->makeStatic()))->shouldHaveType(SomeViolation::class);
     }
 }

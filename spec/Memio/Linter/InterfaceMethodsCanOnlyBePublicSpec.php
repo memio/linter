@@ -29,9 +29,9 @@ class InterfaceMethodsCanOnlyBePublicSpec extends ObjectBehavior
 
     function it_accepts_interface_with_no_visibility_methods(): void
     {
-        $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
+        $contract = new Contract('Memio\PrettyPrinter\TemplateEngine')
             ->addMethod(
-                (new Method('render'))
+                new Method('render')
                 ->removeVisibility(),
             )
         ;
@@ -41,7 +41,7 @@ class InterfaceMethodsCanOnlyBePublicSpec extends ObjectBehavior
 
     function it_accepts_interface_with_no_public_methods(): void
     {
-        $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
+        $contract = new Contract('Memio\PrettyPrinter\TemplateEngine')
             ->addMethod(new Method('render'))
         ;
 
@@ -50,9 +50,9 @@ class InterfaceMethodsCanOnlyBePublicSpec extends ObjectBehavior
 
     function it_rejects_interface_with_private_methods(): void
     {
-        $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
+        $contract = new Contract('Memio\PrettyPrinter\TemplateEngine')
             ->addMethod(
-                (new Method('render'))
+                new Method('render')
                 ->makePrivate(),
             )
         ;
@@ -62,9 +62,9 @@ class InterfaceMethodsCanOnlyBePublicSpec extends ObjectBehavior
 
     function it_rejects_interface_with_protected_methods(): void
     {
-        $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
+        $contract = new Contract('Memio\PrettyPrinter\TemplateEngine')
             ->addMethod(
-                (new Method('render'))
+                new Method('render')
                 ->makeProtected(),
             )
         ;

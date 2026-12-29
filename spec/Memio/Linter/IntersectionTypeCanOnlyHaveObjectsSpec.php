@@ -58,20 +58,20 @@ class IntersectionTypeCanOnlyHaveObjectsSpec extends ObjectBehavior
 
     function it_rejects_nullable_intersections(): void
     {
-        $model = (new Property('items'))->setType('?Countable&Iterator');
+        $model = new Property('items')->setType('?Countable&Iterator');
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_accepts_intersections_of_objects_in_a_union(): void
     {
-        $this->validate((new Property('items'))->setType('(Countable&Iterator)|null'))->shouldHaveType(NoneViolation::class);
-        $this->validate((new Constant('ITEMS', 'null'))->setType('(Countable&Iterator)|null'))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Property('items')->setType('(Countable&Iterator)|null'))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Constant('ITEMS', 'null')->setType('(Countable&Iterator)|null'))->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_intersections_with_non_objects_in_a_union(): void
     {
-        $this->validate((new Property('items'))->setType('(Countable&int)|null'))->shouldHaveType(SomeViolation::class);
-        $this->validate((new Constant('ITEMS', 'null'))->setType('Countable&int'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Property('items')->setType('(Countable&int)|null'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Constant('ITEMS', 'null')->setType('Countable&int'))->shouldHaveType(SomeViolation::class);
     }
 }

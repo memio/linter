@@ -11,7 +11,7 @@ A set of [Memio constraints](http://github.com/memio/validator) that check
 Install it using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer require memio/linter:^4.3
+$ composer require memio/linter:^4.4
 ```
 
 ## Example
@@ -35,11 +35,18 @@ use Memio\Linter\EnumCannotHaveReservedMethods;
 use Memio\Linter\EnumCaseValuesMustMatchBackingType;
 use Memio\Linter\EnumMethodsCannotBeAbstract;
 use Memio\Linter\EnumMixinsCannotHaveProperties;
+use Memio\Linter\GetOnlyVirtualPropertyCannotHaveSetVisibility;
+use Memio\Linter\HookedPropertyCannotBeReadonly;
+use Memio\Linter\HookedPropertyCannotBeStatic;
 use Memio\Linter\InterfaceConstantsCanOnlyBePublic;
 use Memio\Linter\InterfaceMethodsCanOnlyBePublic;
 use Memio\Linter\InterfaceMethodsCannotBeFinal;
 use Memio\Linter\InterfaceMethodsCannotBeStatic;
 use Memio\Linter\InterfaceMethodsCannotHaveBody;
+use Memio\Linter\InterfacePropertiesCanOnlyBePublic;
+use Memio\Linter\InterfacePropertiesCannotBeFinal;
+use Memio\Linter\InterfacePropertiesMustHaveHooks;
+use Memio\Linter\InterfacePropertyHooksCannotHaveBody;
 use Memio\Linter\IntersectionTypeCanOnlyHaveObjects;
 use Memio\Linter\MethodCannotBeBothAbstractAndFinal;
 use Memio\Linter\MethodCannotBeBothAbstractAndPrivate;
@@ -49,17 +56,24 @@ use Memio\Linter\MixinCannotUseItself;
 use Memio\Linter\ObjectArgumentCanOnlyDefaultToNull;
 use Memio\Linter\OnlyArgumentsCanBeCallable;
 use Memio\Linter\OnlyConstructorCanHavePromotedArguments;
+use Memio\Linter\PropertyCanOnlyHaveOneGetAndOneSetHook;
+use Memio\Linter\PropertyCannotBeBothFinalAndPrivate;
+use Memio\Linter\PropertyWithSetVisibilityMustHaveType;
 use Memio\Linter\ReadonlyArgumentMustHaveType;
 use Memio\Linter\ReadonlyObjectCanOnlyExtendReadonlyObject;
 use Memio\Linter\ReadonlyObjectMixinPropertiesMustBeReadonly;
 use Memio\Linter\ReadonlyObjectPropertiesCannotBeStatic;
 use Memio\Linter\ReadonlyObjectPropertiesCannotHaveDefaultValue;
+use Memio\Linter\ReadonlyObjectPropertiesCannotHaveHooks;
 use Memio\Linter\ReadonlyObjectPropertiesMustHaveType;
 use Memio\Linter\ReadonlyPropertyCannotBeStatic;
 use Memio\Linter\ReadonlyPropertyCannotHaveDefaultValue;
 use Memio\Linter\ReadonlyPropertyMustHaveType;
 use Memio\Linter\ReturnOnlyTypesCanOnlyBeUsedByMethods;
+use Memio\Linter\SetVisibilityCannotBeWiderThanVisibility;
+use Memio\Linter\StaticPropertyCannotHaveSetVisibility;
 use Memio\Linter\TypeCannotBeRedundant;
+use Memio\Linter\VirtualPropertyCannotHaveDefaultValue;
 use Memio\Validator\ModelValidator\ArgumentValidator;
 use Memio\Validator\ModelValidator\CollectionValidator;
 use Memio\Validator\ModelValidator\ConstantValidator;
@@ -76,8 +90,10 @@ $argumentValidator = new ArgumentValidator();
 $argumentValidator->add(new IntersectionTypeCanOnlyHaveObjects());
 $argumentValidator->add(new ObjectArgumentCanOnlyDefaultToNull());
 $argumentValidator->add(new OnlyArgumentsCanBeCallable());
+$argumentValidator->add(new PropertyWithSetVisibilityMustHaveType());
 $argumentValidator->add(new ReadonlyArgumentMustHaveType());
 $argumentValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
+$argumentValidator->add(new SetVisibilityCannotBeWiderThanVisibility());
 $argumentValidator->add(new TypeCannotBeRedundant());
 
 $collectionValidator = new CollectionValidator();
@@ -91,13 +107,22 @@ $constantValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
 $constantValidator->add(new TypeCannotBeRedundant());
 
 $propertyValidator = new PropertyValidator();
+$propertyValidator->add(new GetOnlyVirtualPropertyCannotHaveSetVisibility());
+$propertyValidator->add(new HookedPropertyCannotBeReadonly());
+$propertyValidator->add(new HookedPropertyCannotBeStatic());
 $propertyValidator->add(new IntersectionTypeCanOnlyHaveObjects());
 $propertyValidator->add(new OnlyArgumentsCanBeCallable());
+$propertyValidator->add(new PropertyCanOnlyHaveOneGetAndOneSetHook());
+$propertyValidator->add(new PropertyCannotBeBothFinalAndPrivate());
+$propertyValidator->add(new PropertyWithSetVisibilityMustHaveType());
 $propertyValidator->add(new ReadonlyPropertyCannotBeStatic());
 $propertyValidator->add(new ReadonlyPropertyCannotHaveDefaultValue());
 $propertyValidator->add(new ReadonlyPropertyMustHaveType());
 $propertyValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
+$propertyValidator->add(new SetVisibilityCannotBeWiderThanVisibility());
+$propertyValidator->add(new StaticPropertyCannotHaveSetVisibility());
 $propertyValidator->add(new TypeCannotBeRedundant());
+$propertyValidator->add(new VirtualPropertyCannotHaveDefaultValue());
 
 $methodValidator = new MethodValidator($argumentValidator, $collectionValidator);
 $methodValidator->add(new AbstractMethodCannotHaveBody());
@@ -112,12 +137,16 @@ $mixinMethodValidator->add(new AbstractMethodCannotHaveBody());
 $mixinMethodValidator->add(new MethodCannotBeBothAbstractAndFinal());
 $mixinMethodValidator->add(new OnlyConstructorCanHavePromotedArguments());
 
-$contractValidator = new ContractValidator($collectionValidator, $methodValidator, $constantValidator);
+$contractValidator = new ContractValidator($collectionValidator, $methodValidator, $constantValidator, $propertyValidator);
 $contractValidator->add(new InterfaceConstantsCanOnlyBePublic());
 $contractValidator->add(new InterfaceMethodsCanOnlyBePublic());
 $contractValidator->add(new InterfaceMethodsCannotBeFinal());
 $contractValidator->add(new InterfaceMethodsCannotBeStatic());
 $contractValidator->add(new InterfaceMethodsCannotHaveBody());
+$contractValidator->add(new InterfacePropertiesCanOnlyBePublic());
+$contractValidator->add(new InterfacePropertiesCannotBeFinal());
+$contractValidator->add(new InterfacePropertiesMustHaveHooks());
+$contractValidator->add(new InterfacePropertyHooksCannotHaveBody());
 
 $objectValidator = new ObjectValidator($collectionValidator, $methodValidator, $constantValidator, $propertyValidator);
 $objectValidator->add(new ConcreteClassMethodsCannotBeAbstract());
@@ -126,6 +155,7 @@ $objectValidator->add(new ReadonlyObjectCanOnlyExtendReadonlyObject());
 $objectValidator->add(new ReadonlyObjectMixinPropertiesMustBeReadonly());
 $objectValidator->add(new ReadonlyObjectPropertiesCannotBeStatic());
 $objectValidator->add(new ReadonlyObjectPropertiesCannotHaveDefaultValue());
+$objectValidator->add(new ReadonlyObjectPropertiesCannotHaveHooks());
 $objectValidator->add(new ReadonlyObjectPropertiesMustHaveType());
 
 $enumValidator = new EnumValidator($collectionValidator, $methodValidator, $constantValidator);

@@ -29,49 +29,49 @@ class EnumCannotHaveReservedMethodsSpec extends ObjectBehavior
 
     function it_accepts_other_methods(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addMethod(new Method('label'));
+        $model = new Enum('Vendor\Project\Status')->addMethod(new Method('label'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_invokable_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addMethod(new Method('__invoke'));
+        $model = new Enum('Vendor\Project\Status')->addMethod(new Method('__invoke'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_from_method_in_enums_without_backing_type(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addMethod(new Method('from'));
+        $model = new Enum('Vendor\Project\Status')->addMethod(new Method('from'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_constructors(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addMethod(new Method('__construct'));
+        $model = new Enum('Vendor\Project\Status')->addMethod(new Method('__construct'));
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_to_string_methods(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addMethod(new Method('__toString'));
+        $model = new Enum('Vendor\Project\Status')->addMethod(new Method('__toString'));
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_cases_method(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addMethod(new Method('cases'));
+        $model = new Enum('Vendor\Project\Status')->addMethod(new Method('cases'));
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_from_method_in_backed_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->setBackingType('int')->addMethod(new Method('from'));
+        $model = new Enum('Vendor\Project\Status')->setBackingType('int')->addMethod(new Method('from'));
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

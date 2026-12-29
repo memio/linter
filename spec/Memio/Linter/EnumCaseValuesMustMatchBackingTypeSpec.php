@@ -29,28 +29,28 @@ class EnumCaseValuesMustMatchBackingTypeSpec extends ObjectBehavior
 
     function it_accepts_cases_without_value_in_enums_without_backing_type(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addCase(new EnumCase('Draft'));
+        $model = new Enum('Vendor\Project\Status')->addCase(new EnumCase('Draft'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_cases_with_value_in_backed_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->setBackingType('int')->addCase(new EnumCase('Draft', '0'));
+        $model = new Enum('Vendor\Project\Status')->setBackingType('int')->addCase(new EnumCase('Draft', '0'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_cases_with_value_in_enums_without_backing_type(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addCase(new EnumCase('Draft', '0'));
+        $model = new Enum('Vendor\Project\Status')->addCase(new EnumCase('Draft', '0'));
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_cases_without_value_in_backed_enums(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->setBackingType('int')->addCase(new EnumCase('Draft'));
+        $model = new Enum('Vendor\Project\Status')->setBackingType('int')->addCase(new EnumCase('Draft'));
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

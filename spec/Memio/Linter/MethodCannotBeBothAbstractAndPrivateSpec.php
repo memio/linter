@@ -35,7 +35,7 @@ class MethodCannotBeBothAbstractAndPrivateSpec extends ObjectBehavior
 
     function it_accepts_concrete_method_with_no_visibility(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->removeVisibility()
         ;
 
@@ -44,7 +44,7 @@ class MethodCannotBeBothAbstractAndPrivateSpec extends ObjectBehavior
 
     function it_accepts_concrete_protected_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeProtected()
         ;
 
@@ -53,7 +53,7 @@ class MethodCannotBeBothAbstractAndPrivateSpec extends ObjectBehavior
 
     function it_accepts_concrete_private_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makePrivate()
         ;
 
@@ -62,7 +62,7 @@ class MethodCannotBeBothAbstractAndPrivateSpec extends ObjectBehavior
 
     function it_accepts_abstract_public_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
         ;
 
@@ -71,7 +71,7 @@ class MethodCannotBeBothAbstractAndPrivateSpec extends ObjectBehavior
 
     function it_accepts_abstract_method_with_no_visibility(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
             ->removeVisibility()
         ;
@@ -81,7 +81,7 @@ class MethodCannotBeBothAbstractAndPrivateSpec extends ObjectBehavior
 
     function it_accepts_abstract_protected_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
             ->makeProtected()
         ;
@@ -91,7 +91,7 @@ class MethodCannotBeBothAbstractAndPrivateSpec extends ObjectBehavior
 
     function it_rejects_abstract_private_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
             ->makePrivate()
         ;

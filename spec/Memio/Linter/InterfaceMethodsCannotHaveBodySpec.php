@@ -29,7 +29,7 @@ class InterfaceMethodsCannotHaveBodySpec extends ObjectBehavior
 
     function it_accepts_interface_with_abstract_methods(): void
     {
-        $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
+        $contract = new Contract('Memio\PrettyPrinter\TemplateEngine')
             ->addMethod(new Method('render'))
         ;
 
@@ -38,9 +38,9 @@ class InterfaceMethodsCannotHaveBodySpec extends ObjectBehavior
 
     function it_rejects_interface_method_that_have_body(): void
     {
-        $contract = (new Contract('Memio\PrettyPrinter\TemplateEngine'))
+        $contract = new Contract('Memio\PrettyPrinter\TemplateEngine')
             ->addMethod(
-                (new Method('render'))
+                new Method('render')
                 ->setBody('echo "Nobody expects the spanish inquisition";'),
             )
         ;

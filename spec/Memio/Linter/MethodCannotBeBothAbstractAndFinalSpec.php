@@ -35,7 +35,7 @@ class MethodCannotBeBothAbstractAndFinalSpec extends ObjectBehavior
 
     function it_accepts_final_concrete_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeFinal()
         ;
 
@@ -44,7 +44,7 @@ class MethodCannotBeBothAbstractAndFinalSpec extends ObjectBehavior
 
     function it_accepts_non_final_abstract_method_(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
         ;
 
@@ -53,7 +53,7 @@ class MethodCannotBeBothAbstractAndFinalSpec extends ObjectBehavior
 
     function it_rejects_final_abstract_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
             ->makeFinal()
         ;

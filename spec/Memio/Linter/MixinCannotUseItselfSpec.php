@@ -28,7 +28,7 @@ class MixinCannotUseItselfSpec extends ObjectBehavior
 
     function it_accepts_other_mixins(): void
     {
-        $model = (new Mixin('Vendor\Project\HasIdentity'))->addMixin(new Mixin('Vendor\Project\HasName'));
+        $model = new Mixin('Vendor\Project\HasIdentity')->addMixin(new Mixin('Vendor\Project\HasName'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
@@ -44,7 +44,7 @@ class MixinCannotUseItselfSpec extends ObjectBehavior
     function it_rejects_mixins_that_use_each_other(): void
     {
         $model = new Mixin('Vendor\Project\HasName');
-        $model->addMixin((new Mixin('Vendor\Project\HasIdentity'))->addMixin($model));
+        $model->addMixin(new Mixin('Vendor\Project\HasIdentity')->addMixin($model));
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

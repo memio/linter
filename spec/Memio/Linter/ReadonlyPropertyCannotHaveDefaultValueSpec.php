@@ -28,21 +28,21 @@ class ReadonlyPropertyCannotHaveDefaultValueSpec extends ObjectBehavior
 
     function it_accepts_readonly_properties_without_default_value(): void
     {
-        $model = (new Property('limit'))->setType('int')->makeReadonly();
+        $model = new Property('limit')->setType('int')->makeReadonly();
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_other_properties_with_default_value(): void
     {
-        $model = (new Property('limit'))->setType('int')->setDefaultValue('10');
+        $model = new Property('limit')->setType('int')->setDefaultValue('10');
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_readonly_properties_with_default_value(): void
     {
-        $model = (new Property('limit'))->setType('int')->makeReadonly()->setDefaultValue('10');
+        $model = new Property('limit')->setType('int')->makeReadonly()->setDefaultValue('10');
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

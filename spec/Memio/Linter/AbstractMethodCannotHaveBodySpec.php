@@ -28,7 +28,7 @@ class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
 
     function it_accepts_concrete_method_with_body(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->setBody('echo "Nobody expects the spanish inquisition";')
         ;
 
@@ -37,7 +37,7 @@ class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
 
     function it_accepts_abstract_method_without_body(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
         ;
 
@@ -46,7 +46,7 @@ class AbstractMethodCannotHaveBodySpec extends ObjectBehavior
 
     function it_rejects_abstract_method_with_body(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
             ->setBody('echo "Nobody expects the spanish inquisition";')
         ;

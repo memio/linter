@@ -29,14 +29,14 @@ class EnumMethodsCannotBeAbstractSpec extends ObjectBehavior
 
     function it_accepts_concrete_methods(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addMethod(new Method('label'));
+        $model = new Enum('Vendor\Project\Status')->addMethod(new Method('label'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_abstract_methods(): void
     {
-        $model = (new Enum('Vendor\Project\Status'))->addMethod((new Method('label'))->makeAbstract());
+        $model = new Enum('Vendor\Project\Status')->addMethod(new Method('label')->makeAbstract());
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

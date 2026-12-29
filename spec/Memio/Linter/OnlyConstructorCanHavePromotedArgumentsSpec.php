@@ -29,9 +29,9 @@ class OnlyConstructorCanHavePromotedArgumentsSpec extends ObjectBehavior
 
     function it_accepts_constructor_with_promoted_args(): void
     {
-        $method = (new Method('__construct'))
+        $method = new Method('__construct')
             ->addArgument(
-                (new Argument('string', 'name'))->makePrivate(),
+                new Argument('string', 'name')->makePrivate(),
             )
         ;
 
@@ -40,7 +40,7 @@ class OnlyConstructorCanHavePromotedArgumentsSpec extends ObjectBehavior
 
     function it_accepts_method_without_promoted_args(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->addArgument(new Argument('string', 'template'))
         ;
 
@@ -49,9 +49,9 @@ class OnlyConstructorCanHavePromotedArgumentsSpec extends ObjectBehavior
 
     function it_rejects_non_constructor_with_promoted_args(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->addArgument(
-                (new Argument('string', 'template'))->makePrivate(),
+                new Argument('string', 'template')->makePrivate(),
             )
         ;
 
@@ -60,8 +60,8 @@ class OnlyConstructorCanHavePromotedArgumentsSpec extends ObjectBehavior
 
     function it_rejects_readonly_arguments_in_other_methods(): void
     {
-        $method = (new Method('render'))
-            ->addArgument((new Argument('string', 'template'))->makeReadonly())
+        $method = new Method('render')
+            ->addArgument(new Argument('string', 'template')->makeReadonly())
         ;
 
         $this->validate($method)->shouldHaveType(SomeViolation::class);
