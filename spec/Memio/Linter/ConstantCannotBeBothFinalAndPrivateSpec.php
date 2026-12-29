@@ -28,21 +28,21 @@ class ConstantCannotBeBothFinalAndPrivateSpec extends ObjectBehavior
 
     function it_accepts_final_constants(): void
     {
-        $model = (new Constant('LIMIT', '10'))->makeFinal();
+        $model = new Constant('LIMIT', '10')->makeFinal();
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_private_constants(): void
     {
-        $model = (new Constant('LIMIT', '10'))->makePrivate();
+        $model = new Constant('LIMIT', '10')->makePrivate();
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_final_private_constants(): void
     {
-        $model = (new Constant('LIMIT', '10'))->makeFinal()->makePrivate();
+        $model = new Constant('LIMIT', '10')->makeFinal()->makePrivate();
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

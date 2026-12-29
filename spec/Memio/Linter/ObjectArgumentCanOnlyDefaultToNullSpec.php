@@ -51,14 +51,14 @@ class ObjectArgumentCanOnlyDefaultToNullSpec extends ObjectBehavior
 
     function it_accepts_object_arguments_with_new_object_default_value(): void
     {
-        $argument = (new Argument('DateTime', 'startDate'))->setDefaultValue('new DateTime()');
+        $argument = new Argument('DateTime', 'startDate')->setDefaultValue('new DateTime()');
 
         $this->validate($argument)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_object_arguments_with_enum_case_default_value(): void
     {
-        $argument = (new Argument('Vendor\Project\Status', 'status'))->setDefaultValue('Status::Draft');
+        $argument = new Argument('Vendor\Project\Status', 'status')->setDefaultValue('Status::Draft');
 
         $this->validate($argument)->shouldHaveType(NoneViolation::class);
     }

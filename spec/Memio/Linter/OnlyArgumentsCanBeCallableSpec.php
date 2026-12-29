@@ -41,25 +41,25 @@ class OnlyArgumentsCanBeCallableSpec extends ObjectBehavior
 
     function it_accepts_other_types(): void
     {
-        $this->validate((new Property('items'))->setType('Closure'))->shouldHaveType(NoneViolation::class);
-        $this->validate((new Constant('ITEMS', 'null'))->setType('string'))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Property('items')->setType('Closure'))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Constant('ITEMS', 'null')->setType('string'))->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_callable_properties(): void
     {
-        $this->validate((new Property('items'))->setType('callable'))->shouldHaveType(SomeViolation::class);
-        $this->validate((new Property('items'))->setType('?callable'))->shouldHaveType(SomeViolation::class);
-        $this->validate((new Property('items'))->setType('callable|int'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Property('items')->setType('callable'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Property('items')->setType('?callable'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Property('items')->setType('callable|int'))->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_callable_constants(): void
     {
-        $this->validate((new Constant('ITEMS', 'null'))->setType('callable'))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Constant('ITEMS', 'null')->setType('callable'))->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_callable_promoted_arguments(): void
     {
-        $this->validate((new Argument('callable', 'items'))->makePrivate())->shouldHaveType(SomeViolation::class);
-        $this->validate((new Argument('callable', 'items'))->makeReadonly())->shouldHaveType(SomeViolation::class);
+        $this->validate(new Argument('callable', 'items')->makePrivate())->shouldHaveType(SomeViolation::class);
+        $this->validate(new Argument('callable', 'items')->makeReadonly())->shouldHaveType(SomeViolation::class);
     }
 }

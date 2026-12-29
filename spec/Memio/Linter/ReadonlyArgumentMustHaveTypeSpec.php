@@ -28,7 +28,7 @@ class ReadonlyArgumentMustHaveTypeSpec extends ObjectBehavior
 
     function it_accepts_typed_readonly_arguments(): void
     {
-        $model = (new Argument('int', 'id'))->makeReadonly();
+        $model = new Argument('int', 'id')->makeReadonly();
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
@@ -42,7 +42,7 @@ class ReadonlyArgumentMustHaveTypeSpec extends ObjectBehavior
 
     function it_rejects_untyped_readonly_arguments(): void
     {
-        $model = (new Argument('resource', 'stream'))->makeReadonly();
+        $model = new Argument('resource', 'stream')->makeReadonly();
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

@@ -29,7 +29,7 @@ class MixinCannotBeUsedTwiceSpec extends ObjectBehavior
 
     function it_accepts_different_mixins(): void
     {
-        $model = (new Objekt('Vendor\Project\User'))
+        $model = new Objekt('Vendor\Project\User')
             ->addMixin(new Mixin('Vendor\Project\HasName'))
             ->addMixin(new Mixin('Vendor\Project\HasEmail'))
         ;
@@ -39,7 +39,7 @@ class MixinCannotBeUsedTwiceSpec extends ObjectBehavior
 
     function it_rejects_the_same_mixin_twice(): void
     {
-        $model = (new Objekt('Vendor\Project\User'))
+        $model = new Objekt('Vendor\Project\User')
             ->addMixin(new Mixin('Vendor\Project\HasName'))
             ->addMixin(new Mixin('Vendor\Project\HasName'))
         ;

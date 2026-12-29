@@ -35,7 +35,7 @@ class MethodCannotBeBothAbstractAndStaticSpec extends ObjectBehavior
 
     function it_accepts_static_concrete_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeStatic()
         ;
 
@@ -44,7 +44,7 @@ class MethodCannotBeBothAbstractAndStaticSpec extends ObjectBehavior
 
     function it_accepts_non_static_abstract_method_(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
         ;
 
@@ -53,7 +53,7 @@ class MethodCannotBeBothAbstractAndStaticSpec extends ObjectBehavior
 
     function it_rejects_static_abstract_method(): void
     {
-        $method = (new Method('render'))
+        $method = new Method('render')
             ->makeAbstract()
             ->makeStatic()
         ;

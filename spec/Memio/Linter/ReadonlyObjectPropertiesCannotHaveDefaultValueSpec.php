@@ -29,21 +29,21 @@ class ReadonlyObjectPropertiesCannotHaveDefaultValueSpec extends ObjectBehavior
 
     function it_accepts_properties_without_default_value(): void
     {
-        $model = (new Objekt('Vendor\Project\MyClass'))->makeReadonly()->addProperty((new Property('limit'))->setType('int'));
+        $model = new Objekt('Vendor\Project\MyClass')->makeReadonly()->addProperty(new Property('limit')->setType('int'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_default_values_in_other_classes(): void
     {
-        $model = (new Objekt('Vendor\Project\MyClass'))->addProperty((new Property('limit'))->setType('int')->setDefaultValue('10'));
+        $model = new Objekt('Vendor\Project\MyClass')->addProperty(new Property('limit')->setType('int')->setDefaultValue('10'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_default_values_in_readonly_classes(): void
     {
-        $model = (new Objekt('Vendor\Project\MyClass'))->makeReadonly()->addProperty((new Property('limit'))->setType('int')->setDefaultValue('10'));
+        $model = new Objekt('Vendor\Project\MyClass')->makeReadonly()->addProperty(new Property('limit')->setType('int')->setDefaultValue('10'));
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

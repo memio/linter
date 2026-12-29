@@ -28,26 +28,26 @@ class ReadonlyObjectCanOnlyExtendReadonlyObjectSpec extends ObjectBehavior
 
     function it_accepts_classes_without_parent(): void
     {
-        $this->validate((new Objekt('Vendor\Project\MyClass'))->makeReadonly())->shouldHaveType(NoneViolation::class);
+        $this->validate(new Objekt('Vendor\Project\MyClass')->makeReadonly())->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_readonly_classes_with_a_readonly_parent(): void
     {
-        $this->validate((new Objekt('Vendor\Project\MyClass'))->makeReadonly()->extend((new Objekt('Vendor\Project\MyParent'))->makeReadonly()))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Objekt('Vendor\Project\MyClass')->makeReadonly()->extend(new Objekt('Vendor\Project\MyParent')->makeReadonly()))->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_classes_and_parents_that_are_not_readonly(): void
     {
-        $this->validate((new Objekt('Vendor\Project\MyClass'))->extend(new Objekt('Vendor\Project\MyParent')))->shouldHaveType(NoneViolation::class);
+        $this->validate(new Objekt('Vendor\Project\MyClass')->extend(new Objekt('Vendor\Project\MyParent')))->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_readonly_classes_with_a_parent_that_is_not_readonly(): void
     {
-        $this->validate((new Objekt('Vendor\Project\MyClass'))->makeReadonly()->extend(new Objekt('Vendor\Project\MyParent')))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Objekt('Vendor\Project\MyClass')->makeReadonly()->extend(new Objekt('Vendor\Project\MyParent')))->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_classes_that_are_not_readonly_with_a_readonly_parent(): void
     {
-        $this->validate((new Objekt('Vendor\Project\MyClass'))->extend((new Objekt('Vendor\Project\MyParent'))->makeReadonly()))->shouldHaveType(SomeViolation::class);
+        $this->validate(new Objekt('Vendor\Project\MyClass')->extend(new Objekt('Vendor\Project\MyParent')->makeReadonly()))->shouldHaveType(SomeViolation::class);
     }
 }

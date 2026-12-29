@@ -29,28 +29,28 @@ class InterfaceConstantsCanOnlyBePublicSpec extends ObjectBehavior
 
     function it_accepts_public_constants(): void
     {
-        $model = (new Contract('Vendor\Project\MyInterface'))->addConstant((new Constant('LIMIT', '10'))->makePublic());
+        $model = new Contract('Vendor\Project\MyInterface')->addConstant(new Constant('LIMIT', '10')->makePublic());
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_constants_without_visibility(): void
     {
-        $model = (new Contract('Vendor\Project\MyInterface'))->addConstant(new Constant('LIMIT', '10'));
+        $model = new Contract('Vendor\Project\MyInterface')->addConstant(new Constant('LIMIT', '10'));
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_protected_constants(): void
     {
-        $model = (new Contract('Vendor\Project\MyInterface'))->addConstant((new Constant('LIMIT', '10'))->makeProtected());
+        $model = new Contract('Vendor\Project\MyInterface')->addConstant(new Constant('LIMIT', '10')->makeProtected());
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_private_constants(): void
     {
-        $model = (new Contract('Vendor\Project\MyInterface'))->addConstant((new Constant('LIMIT', '10'))->makePrivate());
+        $model = new Contract('Vendor\Project\MyInterface')->addConstant(new Constant('LIMIT', '10')->makePrivate());
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

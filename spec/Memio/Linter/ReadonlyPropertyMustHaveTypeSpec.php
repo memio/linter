@@ -28,7 +28,7 @@ class ReadonlyPropertyMustHaveTypeSpec extends ObjectBehavior
 
     function it_accepts_typed_readonly_properties(): void
     {
-        $model = (new Property('id'))->makeReadonly()->setType('int');
+        $model = new Property('id')->makeReadonly()->setType('int');
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
@@ -42,14 +42,14 @@ class ReadonlyPropertyMustHaveTypeSpec extends ObjectBehavior
 
     function it_rejects_untyped_readonly_properties(): void
     {
-        $model = (new Property('id'))->makeReadonly();
+        $model = new Property('id')->makeReadonly();
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
 
     function it_rejects_readonly_properties_with_a_type_that_cannot_be_hinted(): void
     {
-        $model = (new Property('stream'))->makeReadonly()->setType('resource');
+        $model = new Property('stream')->makeReadonly()->setType('resource');
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }

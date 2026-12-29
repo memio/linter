@@ -29,7 +29,7 @@ class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
 
     function it_accepts_abstract_class_with_no_methods(): void
     {
-        $objekt = (new Objekt('Memio\Model\AbstractClass'))
+        $objekt = new Objekt('Memio\Model\AbstractClass')
             ->makeAbstract()
         ;
 
@@ -38,10 +38,10 @@ class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
 
     function it_accepts_abstract_class_with_abstract_methods(): void
     {
-        $objekt = (new Objekt('Memio\Model\AbstractClass'))
+        $objekt = new Objekt('Memio\Model\AbstractClass')
             ->makeAbstract()
             ->addMethod(
-                (new Method('abstractMethod'))
+                new Method('abstractMethod')
                 ->makeAbstract(),
             )
         ;
@@ -51,7 +51,7 @@ class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
 
     function it_accepts_abstract_class_with_concrete_methods(): void
     {
-        $objekt = (new Objekt('Memio\Model\AbstractClass'))
+        $objekt = new Objekt('Memio\Model\AbstractClass')
             ->makeAbstract()
             ->addMethod(new Method('concreteMethod'))
         ;
@@ -68,7 +68,7 @@ class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
 
     function it_accepts_concrete_class_with_concrete_methods(): void
     {
-        $objekt = (new Objekt('Memio\Model\ConcreteClass'))
+        $objekt = new Objekt('Memio\Model\ConcreteClass')
             ->addMethod(new Method('concreteMethod'))
         ;
 
@@ -77,9 +77,9 @@ class ConcreteClassMethodsCannotBeAbstractSpec extends ObjectBehavior
 
     function it_rejects_concrete_class_with_abstract_methods(): void
     {
-        $objekt = (new Objekt('Memio\Model\ConcreteClass'))
+        $objekt = new Objekt('Memio\Model\ConcreteClass')
             ->addMethod(
-                (new Method('abstractMethod'))
+                new Method('abstractMethod')
                 ->makeAbstract(),
             )
         ;

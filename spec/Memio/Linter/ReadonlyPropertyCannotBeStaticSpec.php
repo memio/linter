@@ -28,21 +28,21 @@ class ReadonlyPropertyCannotBeStaticSpec extends ObjectBehavior
 
     function it_accepts_readonly_properties(): void
     {
-        $model = (new Property('id'))->makeReadonly();
+        $model = new Property('id')->makeReadonly();
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_accepts_static_properties(): void
     {
-        $model = (new Property('id'))->makeStatic();
+        $model = new Property('id')->makeStatic();
 
         $this->validate($model)->shouldHaveType(NoneViolation::class);
     }
 
     function it_rejects_static_readonly_properties(): void
     {
-        $model = (new Property('id'))->makeReadonly()->makeStatic();
+        $model = new Property('id')->makeReadonly()->makeStatic();
 
         $this->validate($model)->shouldHaveType(SomeViolation::class);
     }
