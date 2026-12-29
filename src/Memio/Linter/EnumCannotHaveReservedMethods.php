@@ -20,7 +20,7 @@ use Memio\Validator\Violation\SomeViolation;
 
 class EnumCannotHaveReservedMethods implements Constraint
 {
-    private const RESERVED_METHODS = [
+    private const array RESERVED_METHODS = [
         'cases',
         '__clone',
         '__construct',
@@ -37,7 +37,7 @@ class EnumCannotHaveReservedMethods implements Constraint
         '__unset',
         '__wakeup',
     ];
-    private const RESERVED_BACKED_METHODS = ['from', 'tryfrom'];
+    private const array RESERVED_BACKED_METHODS = ['from', 'tryfrom'];
 
     public function validate($model): Violation
     {

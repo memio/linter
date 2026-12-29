@@ -17,7 +17,7 @@
         "Memio\\Linter\\": "src/Memio/Linter"
     }},
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "memio/model": "^4.3",
         "memio/validator": "^4.3"
     },

@@ -11,7 +11,7 @@ A set of [Memio constraints](http://github.com/memio/validator) that check
 Install it using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer require memio/linter:^4.2
+$ composer require memio/linter:^4.3
 ```
 
 ## Example
@@ -53,8 +53,10 @@ use Memio\Linter\ReadonlyArgumentMustHaveType;
 use Memio\Linter\ReadonlyObjectCanOnlyExtendReadonlyObject;
 use Memio\Linter\ReadonlyObjectMixinPropertiesMustBeReadonly;
 use Memio\Linter\ReadonlyObjectPropertiesCannotBeStatic;
+use Memio\Linter\ReadonlyObjectPropertiesCannotHaveDefaultValue;
 use Memio\Linter\ReadonlyObjectPropertiesMustHaveType;
 use Memio\Linter\ReadonlyPropertyCannotBeStatic;
+use Memio\Linter\ReadonlyPropertyCannotHaveDefaultValue;
 use Memio\Linter\ReadonlyPropertyMustHaveType;
 use Memio\Linter\ReturnOnlyTypesCanOnlyBeUsedByMethods;
 use Memio\Linter\TypeCannotBeRedundant;
@@ -92,6 +94,7 @@ $propertyValidator = new PropertyValidator();
 $propertyValidator->add(new IntersectionTypeCanOnlyHaveObjects());
 $propertyValidator->add(new OnlyArgumentsCanBeCallable());
 $propertyValidator->add(new ReadonlyPropertyCannotBeStatic());
+$propertyValidator->add(new ReadonlyPropertyCannotHaveDefaultValue());
 $propertyValidator->add(new ReadonlyPropertyMustHaveType());
 $propertyValidator->add(new ReturnOnlyTypesCanOnlyBeUsedByMethods());
 $propertyValidator->add(new TypeCannotBeRedundant());
@@ -118,10 +121,11 @@ $contractValidator->add(new InterfaceMethodsCannotHaveBody());
 
 $objectValidator = new ObjectValidator($collectionValidator, $methodValidator, $constantValidator, $propertyValidator);
 $objectValidator->add(new ConcreteClassMethodsCannotBeAbstract());
-$objectValidator->add(new ReadonlyObjectCanOnlyExtendReadonlyObject());
 $objectValidator->add(new MixinCannotBeUsedTwice());
+$objectValidator->add(new ReadonlyObjectCanOnlyExtendReadonlyObject());
 $objectValidator->add(new ReadonlyObjectMixinPropertiesMustBeReadonly());
 $objectValidator->add(new ReadonlyObjectPropertiesCannotBeStatic());
+$objectValidator->add(new ReadonlyObjectPropertiesCannotHaveDefaultValue());
 $objectValidator->add(new ReadonlyObjectPropertiesMustHaveType());
 
 $enumValidator = new EnumValidator($collectionValidator, $methodValidator, $constantValidator);
